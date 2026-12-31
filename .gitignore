@@ -6,6 +6,9 @@ build/
 RPMS/
 BUILD/
 
+# spectacle generates the .spec from rpm/*.yaml at build time
+rpm/*.spec
+
 # generated translation catalogs are committed, but keep timestamps out of mind
 *.qm
 

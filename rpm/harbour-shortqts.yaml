@@ -1,0 +1,43 @@
+Name: harbour-shortqts
+Summary: Turn scripts into GUI apps
+Version: 0.1.0
+Release: 1
+# The contents of the Group field should be one of the groups listed here:
+# https://github.com/mer-tools/spectacle/blob/master/data/GROUPS
+Group: Qt/Qt
+URL: https://github.com/anothertijuano/shortQTs
+License: MIT
+# This must be generated before uploading a package to a remote build service.
+# Usually this line does not need to be modified.
+Sources:
+- '%{name}-%{version}.tar.bz2'
+Description: |
+  ShortQTs turns an existing shell script or binary into a SailfishOS GUI app:
+  an auto-built input form parsed from --help, a generated .desktop entry for
+  the app grid and Share menu, and a run page with live terminal output.
+Builder: qmake5
+
+# Build dependencies resolved via pkgconfig (preferred).
+PkgConfigBR:
+  - sailfishapp >= 1.0.2
+  - Qt5Core
+  - Qt5Qml
+  - Qt5Quick
+
+# lupdate/lrelease for the ID-based translations.
+PkgBR:
+  - qt5-qttools-linguist
+
+# Runtime dependencies not auto-detected.
+Requires:
+  - sailfishsilica-qt5 >= 0.10.9
+
+# All installed files.
+Files:
+  - '%{_bindir}'
+  - '%{_datadir}/%{name}'
+  - '%{_datadir}/applications/%{name}.desktop'
+  - '%{_datadir}/icons/hicolor/*/apps/%{name}.png'
+
+# For more information about yaml and what's supported in Sailfish OS
+# build system, please see https://wiki.merproject.org/wiki/Spectacle

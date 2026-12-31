@@ -24,7 +24,7 @@ DISTFILES += \
     qml/cover/*.qml \
     qml/pages/*.qml \
     qml/components/*.qml \
-    rpm/harbour-shortqts.spec \
+    rpm/harbour-shortqts.yaml \
     translations/*.ts \
     harbour-shortqts.desktop
 
@@ -34,6 +34,8 @@ SAILFISHAPP_ICONS = 86x86
 # build so lupdate can write the .ts; it is committed here.
 CONFIG += sailfishapp_i18n
 CONFIG += sailfishapp_i18n_idbased
+# Ship unfinished (source-language) strings so the UI shows English, not raw ids.
+CONFIG += sailfishapp_i18n_unfinished
 
 TRANSLATIONS += \
     translations/harbour-shortqts.ts

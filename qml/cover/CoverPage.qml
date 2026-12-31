@@ -16,8 +16,6 @@ CoverBackground {
         text: qsTrId("shortqts-title")
     }
 
-    //: Cover subtitle showing how many launchers exist
-    //% "%1 launcher(s)"
     Label {
         x: Theme.horizontalPageMargin
         anchors.verticalCenter: parent.verticalCenter
@@ -25,6 +23,8 @@ CoverBackground {
         wrapMode: Text.Wrap
         color: Theme.secondaryHighlightColor
         font.pixelSize: Theme.fontSizeMedium
+        //: Cover subtitle showing how many launchers exist
+        //% "%1 launcher(s)"
         text: qsTrId("shortqts-cover-count").arg(backend.launchers.length)
     }
 

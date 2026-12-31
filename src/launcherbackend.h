@@ -73,6 +73,8 @@ signals:
     void failedToStart(const QString &message);
     void helpParsed(const QString &script, const QVariantList &params);
     void notify(const QString &message);
+    void pendingRunIdChanged();
+    void pendingShareValueChanged();
 
 private slots:
     void onRunFinished(int exitCode, QProcess::ExitStatus status);

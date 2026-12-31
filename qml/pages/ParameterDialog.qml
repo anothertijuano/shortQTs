@@ -35,10 +35,10 @@ Dialog {
             param[k] = draftParam[k]
     }
 
-    //: Accept
-    //% "Accept"
     DialogHeader {
         id: header
+        //: Accept
+        //% "Accept"
         acceptText: qsTrId("shortqts-accept")
         //: Cancel
         //% "Cancel"
@@ -199,10 +199,10 @@ Dialog {
             //% "Validation & quoting"
             SectionHeader { text: qsTrId("shortqts-param-section-validation") }
 
-            //: Required switch
-            //% "Required before running"
             TextSwitch {
                 width: parent.width
+                //: Required switch
+                //% "Required before running"
                 text: qsTrId("shortqts-param-required")
                 //: Required switch description
                 //% "Optional when left blank"
@@ -211,10 +211,10 @@ Dialog {
                 onCheckedChanged: draftParam.required = checked
             }
 
-            //: Quote switch
-            //% "Quote value in shell"
             TextSwitch {
                 width: parent.width
+                //: Quote switch
+                //% "Quote value in shell"
                 text: qsTrId("shortqts-param-quote")
                 //: Quote switch description
                 //% "Wraps spaces and URLs safely"
@@ -226,10 +226,10 @@ Dialog {
                 }
             }
 
-            //: Bind to share switch
-            //% "Bind to Sailfish Share input"
             TextSwitch {
                 width: parent.width
+                //: Bind to share switch
+                //% "Bind to Sailfish Share input"
                 text: qsTrId("shortqts-param-bindshare")
                 //: Bind to share description
                 //% "Pre-fill this field when shared from another app"
@@ -252,10 +252,10 @@ Dialog {
                 color: Theme.secondaryColor
             }
 
-            //: Remove parameter action
-            //% "Remove parameter"
             RemorseItem {
                 width: parent.width
+                //: Remove parameter action
+                //% "Remove parameter"
                 text: qsTrId("shortqts-param-remove")
                 onTriggered: {
                     removed(param.id)

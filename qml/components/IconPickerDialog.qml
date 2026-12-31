@@ -8,10 +8,10 @@ Dialog {
 
     property string result: ""
 
-    //: Accept label
-    //% "Accept"
     DialogHeader {
         id: header
+        //: Accept label
+        //% "Accept"
         acceptText: qsTrId("shortqts-accept")
     }
 

@@ -28,10 +28,10 @@ Dialog {
 
     onAccepted: backend.saveLauncher(draft)
 
-    //: Save
-    //% "Save"
     DialogHeader {
         id: header
+        //: Save
+        //% "Save"
         acceptText: qsTrId("shortqts-save")
         //: Cancel
         //% "Cancel"
@@ -218,10 +218,10 @@ Dialog {
             //% "Sailfish integration"
             SectionHeader { text: qsTrId("shortqts-section-integration") }
 
-            //: Share target switch
-            //% "Appear in Share menu"
             TextSwitch {
                 width: parent.width
+                //: Share target switch
+                //% "Appear in Share menu"
                 text: qsTrId("shortqts-share")
                 //: Share target description
                 //% "Register this launcher as a share/open-with target"

@@ -70,11 +70,11 @@ Page {
                 title: qsTrId("shortqts-title")
             }
 
-            //: Subtitle with script dir and launcher count
-            //% "~/.local/bin · %1 launcher(s)"
             Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * Theme.horizontalPageMargin
+                //: Subtitle with script dir and launcher count
+                //% "~/.local/bin · %1 launcher(s)"
                 text: qsTrId("shortqts-subtitle").arg(backend.launchers.length)
                 color: Theme.secondaryHighlightColor
                 font.pixelSize: Theme.fontSizeSmall
