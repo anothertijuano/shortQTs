@@ -1,0 +1,22 @@
+# build artifacts
+build/
+*.pro.user
+*.pro.user.*
+.mb2/
+RPMS/
+BUILD/
+
+# generated translation catalogs are committed, but keep timestamps out of mind
+*.qm
+
+# macOS cruft
+.DS_Store
+
+# qcommand reference (cloned separately, never committed here)
+references/
+
+# local development context (never published: device IP, machine paths,
+# and the third-party moWerk/sailfish-rag reference corpus)
+notes/
+SailfishOS/
+design/

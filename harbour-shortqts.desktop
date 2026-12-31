@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-shortqts
+Exec=harbour-shortqts
+Name=ShortQTs
+Comment=Turn scripts into GUI apps
+
+[X-Sailjail]
+Sandboxing=Disabled
