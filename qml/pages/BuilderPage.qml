@@ -1,32 +1,65 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import Sailfish.Pickers 1.0
 import "../components"
 
 Dialog {
     id: dialog
 
     property var launcher            // null for new, a map for edit
-    property var draft: ({
-        name: "",
-        script: "",
-        icon: "icon-m-document",
-        share: false,
-        mimeTypes: "text/plain",
-        feedback: "terminal",
-        params: []
-    })
+
+    // Explicit fields. QML tracks these bindings correctly, unlike mutations
+    // of a nested JS object (which is what made Save/Parse/Share appear broken).
+    property string launcherId: ""
+    property string name: ""
+    property string script: ""
+    property string icon: "icon-m-document"
+    property bool share: false
+    property string mimeTypes: "text/plain"
+    property string feedback: "terminal"
+    property var params: []
     property string parseStatus: ""
 
-    canAccept: draft.name.trim() !== "" && draft.script.trim() !== ""
+    canAccept: name.trim() !== "" && script.trim() !== ""
 
     onOpened: {
-        draft = launcher && launcher.id ? JSON.parse(JSON.stringify(launcher))
-                                        : backend.newLauncher()
+        if (launcher && launcher.id) {
+            launcherId = launcher.id
+            name = launcher.name || ""
+            script = launcher.script || ""
+            icon = launcher.icon || "icon-m-document"
+            share = launcher.share || false
+            mimeTypes = launcher.mimeTypes || "text/plain"
+            feedback = launcher.feedback || "terminal"
+            params = launcher.params || []
+        } else {
+            var fresh = backend.newLauncher()
+            launcherId = fresh.id
+            name = ""
+            script = ""
+            icon = fresh.icon
+            share = false
+            mimeTypes = "text/plain"
+            feedback = "terminal"
+            params = []
+        }
         parseStatus = ""
-        feedbackCombo.currentIndex = [ "terminal", "toast", "silent" ].indexOf(draft.feedback)
+        feedbackCombo.currentIndex = [ "terminal", "toast", "silent" ].indexOf(feedback)
+        refreshPreview()
     }
 
-    onAccepted: backend.saveLauncher(draft)
+    onAccepted: {
+        backend.saveLauncher({
+            id: launcherId,
+            name: name,
+            script: script,
+            icon: icon,
+            share: share,
+            mimeTypes: mimeTypes,
+            feedback: feedback,
+            params: params
+        })
+    }
 
     DialogHeader {
         id: header
@@ -56,25 +89,42 @@ Dialog {
             //% "Script & .desktop entry"
             SectionHeader { text: qsTrId("shortqts-section-identity") }
 
-            TextField {
+            // Executable path + browse
+            Row {
                 width: parent.width
-                //: Executable path field label
-                //% "Executable path"
-                label: qsTrId("shortqts-field-script")
-                //: Executable path placeholder
-                //% "~/.local/bin/my-tool"
-                placeholderText: qsTrId("shortqts-field-script-placeholder")
-                text: draft.script
-                onTextChanged: draft.script = text
-                EnterKey.onClicked: nameField.focus = true
+                x: Theme.horizontalPageMargin
+                spacing: Theme.paddingMedium
+
+                TextField {
+                    id: scriptField
+                    width: parent.width - 2 * Theme.horizontalPageMargin - Theme.iconSizeMedium - Theme.paddingMedium
+                    //: Executable path field label
+                    //% "Executable path"
+                    label: qsTrId("shortqts-field-script")
+                    //: Executable path placeholder
+                    //% "~/.local/bin/my-tool"
+                    placeholderText: qsTrId("shortqts-field-script-placeholder")
+                    text: script
+                    onTextChanged: {
+                        script = text
+                        refreshPreview()
+                    }
+                    EnterKey.onClicked: nameField.focus = true
+                }
+
+                IconButton {
+                    anchors.verticalCenter: parent.verticalCenter
+                    icon.source: "image://theme/icon-m-file-folder"
+                    onClicked: pageStack.push(filePickerComponent)
+                }
             }
 
+            // Icon + app name
             Row {
                 width: parent.width
                 x: Theme.horizontalPageMargin
                 spacing: Theme.paddingLarge
 
-                // Icon picker
                 BackgroundItem {
                     width: Theme.iconSizeLauncher
                     height: Theme.iconSizeLauncher
@@ -82,23 +132,46 @@ Dialog {
 
                     Image {
                         anchors.centerIn: parent
-                        source: "image://theme/" + (draft.icon || "icon-m-document")
+                        source: iconSource()
                         width: Theme.iconSizeLauncher
                         height: Theme.iconSizeLauncher
                     }
                 }
 
-                TextField {
-                    id: nameField
+                Column {
                     width: parent.width - Theme.iconSizeLauncher - Theme.paddingLarge - 2 * Theme.horizontalPageMargin
-                    //: App grid name field label
-                    //% "App grid name (.desktop)"
-                    label: qsTrId("shortqts-field-name")
-                    //: App grid name placeholder
-                    //% "x2epub"
-                    placeholderText: qsTrId("shortqts-field-name-placeholder")
-                    text: draft.name
-                    onTextChanged: draft.name = text
+                    spacing: Theme.paddingSmall
+
+                    TextField {
+                        id: nameField
+                        width: parent.width
+                        //: App grid name field label
+                        //% "App grid name (.desktop)"
+                        label: qsTrId("shortqts-field-name")
+                        //: App grid name placeholder
+                        //% "x2epub"
+                        placeholderText: qsTrId("shortqts-field-name-placeholder")
+                        text: name
+                        onTextChanged: name = text
+                    }
+
+                    BackgroundItem {
+                        width: parent.width
+                        contentHeight: Theme.itemSizeSmall
+                        onClicked: pageStack.push(iconImagePickerComponent)
+
+                        Label {
+                            anchors {
+                                left: parent.left
+                                verticalCenter: parent.verticalCenter
+                            }
+                            //: Browse for a custom icon image
+                            //% "Use custom icon image…"
+                            text: qsTrId("shortqts-custom-icon")
+                            font.pixelSize: Theme.fontSizeExtraSmall
+                            color: parent.highlighted ? Theme.highlightColor : Theme.secondaryColor
+                        }
+                    }
                 }
             }
 
@@ -106,7 +179,7 @@ Dialog {
             BackgroundItem {
                 width: parent.width
                 contentHeight: Theme.itemSizeSmall
-                onClicked: backend.parseHelp(draft.script)
+                onClicked: backend.parseHelp(script)
 
                 Row {
                     anchors {
@@ -147,8 +220,32 @@ Dialog {
             //% "Input UI fields"
             SectionHeader { text: qsTrId("shortqts-section-inputs") }
 
+            Label {
+                visible: params.length === 0
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                wrapMode: Text.Wrap
+                color: Theme.secondaryHighlightColor
+                font.pixelSize: Theme.fontSizeExtraSmall
+                //: Empty state for the fields list
+                //% "No flags or arguments mapped yet"
+                text: qsTrId("shortqts-fields-empty")
+            }
+
+            Label {
+                visible: params.length === 0
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                wrapMode: Text.Wrap
+                color: Theme.secondaryHighlightColor
+                font.pixelSize: Theme.fontSizeExtraSmall
+                //: Hint to parse --help or add a field manually
+                //% "Select a script above to auto-parse --help, or add fields manually below."
+                text: qsTrId("shortqts-fields-empty-hint")
+            }
+
             Repeater {
-                model: draft.params
+                model: params
                 delegate: ListItem {
                     id: paramRow
                     contentHeight: Theme.itemSizeMedium
@@ -226,12 +323,12 @@ Dialog {
                 //: Share target description
                 //% "Register this launcher as a share/open-with target"
                 description: qsTrId("shortqts-share-description")
-                checked: draft.share
-                onCheckedChanged: draft.share = checked
+                checked: share
+                onCheckedChanged: share = checked
             }
 
             TextField {
-                visible: draft.share
+                visible: share
                 width: parent.width
                 //: MIME types field label
                 //% "MIME types"
@@ -239,8 +336,8 @@ Dialog {
                 //: MIME types placeholder
                 //% "text/markdown, text/html, x-scheme-handler/http"
                 placeholderText: qsTrId("shortqts-field-mime-placeholder")
-                text: draft.mimeTypes || ""
-                onTextChanged: draft.mimeTypes = text
+                text: mimeTypes
+                onTextChanged: mimeTypes = text
             }
 
             ComboBox {
@@ -263,7 +360,7 @@ Dialog {
                 onCurrentIndexChanged: {
                     var vals = [ "terminal", "toast", "silent" ]
                     if (currentIndex >= 0 && currentIndex < vals.length)
-                        draft.feedback = vals[currentIndex]
+                        feedback = vals[currentIndex]
                 }
             }
 
@@ -280,7 +377,9 @@ Dialog {
                 font.family: "monospace"
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryColor
-                text: backend.previewCommand(draft, defaultValues())
+                //: Command preview empty state
+                //% "Select an executable path to preview the command"
+                text: script.trim() === "" ? qsTrId("shortqts-preview-empty") : backend.previewCommand(buildDraft(), defaultValues())
             }
         }
 
@@ -289,10 +388,29 @@ Dialog {
 
     // ---- helpers --------------------------------------------------------
 
+    function iconSource() {
+        if (icon.indexOf("/") >= 0 || icon.indexOf(".") >= 0)
+            return "file://" + icon
+        return "image://theme/" + icon
+    }
+
+    function buildDraft() {
+        return {
+            id: launcherId,
+            name: name,
+            script: script,
+            icon: icon,
+            share: share,
+            mimeTypes: mimeTypes,
+            feedback: feedback,
+            params: params
+        }
+    }
+
     function defaultValues() {
         var v = {}
-        for (var i = 0; i < draft.params.length; i++) {
-            var p = draft.params[i]
+        for (var i = 0; i < params.length; i++) {
+            var p = params[i]
             v[p.id] = (p.control === "switch")
                         ? (p.default === "true" || p.default === true)
                         : (p.default || "")
@@ -301,13 +419,14 @@ Dialog {
     }
 
     function refreshPreview() {
-        previewLabel.text = backend.previewCommand(draft, defaultValues())
+        previewLabel.text = script.trim() === "" ? qsTrId("shortqts-preview-empty")
+                                                : backend.previewCommand(buildDraft(), defaultValues())
     }
 
     function addParam() {
-        var arr = draft.params.slice()
+        var arr = params.slice()
         arr.push(backend.newParam())
-        draft.params = arr
+        params = arr
         refreshPreview()
     }
 
@@ -319,15 +438,12 @@ Dialog {
     function editParam(param) {
         var d = paramDialogComponent.createObject(dialog)
         d.param = param
-        d.removed.connect(function(id) {
-            var arr = []
-            for (var i = 0; i < draft.params.length; i++)
-                if (draft.params[i].id !== id)
-                    arr.push(draft.params[i])
-            draft.params = arr
+        d.accepted.connect(function() {
+            params = params.slice()
             refreshPreview()
+            d.destroy()
         })
-        d.accepted.connect(refreshPreview)
+        d.rejected.connect(function() { d.destroy() })
         d.open()
     }
 
@@ -339,16 +455,45 @@ Dialog {
     function pickIcon() {
         var d = iconPickerComponent.createObject(dialog)
         d.accepted.connect(function() {
-            draft.icon = d.result
+            icon = d.result
         })
         d.open()
+    }
+
+    Component {
+        id: filePickerComponent
+        FilePickerPage {
+            nameFilters: [ '*' ]
+            onSelectedContentPropertiesChanged: {
+                var p = selectedContentProperties
+                if (p && p.filePath) {
+                    script = p.filePath
+                    refreshPreview()
+                }
+            }
+        }
+    }
+
+    Component {
+        id: iconImagePickerComponent
+        FilePickerPage {
+            nameFilters: [ '*.png', '*.svg', '*.jpg', '*.jpeg', '*' ]
+            onSelectedContentPropertiesChanged: {
+                var p = selectedContentProperties
+                if (p && p.filePath) {
+                    icon = p.filePath
+                }
+            }
+        }
     }
 
     Connections {
         target: backend
         onHelpParsed: {
-            if (script === draft.script) {
-                draft.params = params
+            // NB: `script` and `params` here are the signal arguments, which
+            // shadow the same-named page properties.
+            if (script === dialog.script) {
+                dialog.params = params
                 //: Parse result message
                 //% "Parsed %1 arg(s) from --help"
                 parseStatus = qsTrId("shortqts-parse-result").arg(params.length)

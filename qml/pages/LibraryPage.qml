@@ -178,9 +178,12 @@ Page {
 
         ViewPlaceholder {
             enabled: shownLaunchers.length === 0
-            //: Empty state hint
-            //% "No launchers yet — pull down to add a script"
+            //: Empty state title
+            //% "No launchers yet"
             text: qsTrId("shortqts-empty")
+            //: Empty state hint
+            //% "Pull down to create a launcher or scan ~/.local/bin for scripts"
+            hintText: qsTrId("shortqts-empty-hint")
         }
     }
 }

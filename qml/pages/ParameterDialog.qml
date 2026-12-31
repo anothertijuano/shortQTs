@@ -2,43 +2,58 @@ import QtQuick 2.0
 import Sailfish.Silica 1.0
 
 // Edits a single input parameter. `param` is a reference into the parent's
-// param list; accepting copies the working draft back into it. Removing emits
-// `removed(paramId)` and the parent drops the param.
+// param list; accepting copies the explicit fields back into it. Removing
+// emits `removed(paramId)` and the parent drops the param.
 Dialog {
     id: dialog
 
     property var param
-    property var draftParam: ({
-        label: "",
-        flag: "",
-        mode: "flag",
-        control: "text",
-        choices: "",
-        default: "",
-        hint: "",
-        required: false,
-        quote: true,
-        bindShare: false
-    })
+
+    property string label: ""
+    property string flag: ""
+    property string mode: "flag"
+    property string control: "text"
+    property string choices: ""
+    property string defaultValue: ""
+    property string hint: ""
+    property bool required: false
+    property bool quote: true
+    property bool bindShare: false
 
     signal removed(string paramId)
 
     onOpened: {
-        draftParam = JSON.parse(JSON.stringify(param))
-        kindCombo.currentIndex = [ "flag", "switch", "positional" ].indexOf(draftParam.mode)
-        controlCombo.currentIndex = [ "combobox", "text", "file", "folder", "switch" ].indexOf(draftParam.control)
-        updatePreview()
+        label = param.label || ""
+        flag = param.flag || ""
+        mode = param.mode || "flag"
+        control = param.control || "text"
+        choices = param.choices || ""
+        defaultValue = param.default || ""
+        hint = param.hint || ""
+        required = param.required || false
+        quote = param.quote !== undefined ? param.quote : true
+        bindShare = param.bindShare || false
+        kindCombo.currentIndex = [ "flag", "switch", "positional" ].indexOf(mode)
+        controlCombo.currentIndex = [ "combobox", "text", "file", "folder", "switch" ].indexOf(control)
     }
 
     onAccepted: {
-        for (var k in draftParam)
-            param[k] = draftParam[k]
+        param.label = label
+        param.flag = flag
+        param.mode = mode
+        param.control = control
+        param.choices = choices
+        param.default = defaultValue
+        param.hint = hint
+        param.required = required
+        param.quote = quote
+        param.bindShare = bindShare
     }
 
+    //: Accept
+    //% "Accept"
     DialogHeader {
         id: header
-        //: Accept
-        //% "Accept"
         acceptText: qsTrId("shortqts-accept")
         //: Cancel
         //% "Cancel"
@@ -70,8 +85,8 @@ Dialog {
                 //: Parameter label placeholder
                 //% "Page profile"
                 placeholderText: qsTrId("shortqts-param-label-placeholder")
-                text: draftParam.label
-                onTextChanged: draftParam.label = text
+                text: label
+                onTextChanged: label = text
             }
 
             TextField {
@@ -82,11 +97,8 @@ Dialog {
                 //: Parameter flag placeholder
                 //% "-profile"
                 placeholderText: qsTrId("shortqts-param-flag-placeholder")
-                text: draftParam.flag
-                onTextChanged: {
-                    draftParam.flag = text
-                    updatePreview()
-                }
+                text: flag
+                onTextChanged: flag = text
             }
 
             ComboBox {
@@ -110,12 +122,11 @@ Dialog {
                     var vals = [ "flag", "switch", "positional" ]
                     if (currentIndex < 0 || currentIndex >= vals.length)
                         return
-                    draftParam.mode = vals[currentIndex]
-                    if (draftParam.mode === "switch" && draftParam.control !== "switch") {
-                        draftParam.control = "switch"
+                    mode = vals[currentIndex]
+                    if (mode === "switch" && control !== "switch") {
+                        control = "switch"
                         controlCombo.currentIndex = 4
                     }
-                    updatePreview()
                 }
             }
 
@@ -148,15 +159,14 @@ Dialog {
                     var vals = [ "combobox", "text", "file", "folder", "switch" ]
                     if (currentIndex < 0 || currentIndex >= vals.length)
                         return
-                    draftParam.control = vals[currentIndex]
-                    if (draftParam.control === "switch")
-                        draftParam.mode = "switch"
-                    updatePreview()
+                    control = vals[currentIndex]
+                    if (control === "switch")
+                        mode = "switch"
                 }
             }
 
             TextField {
-                visible: draftParam.control === "combobox"
+                visible: control === "combobox"
                 width: parent.width
                 //: Choices field label
                 //% "Choices (comma-separated)"
@@ -164,8 +174,8 @@ Dialog {
                 //: Choices placeholder
                 //% "a4, kobo, kindle"
                 placeholderText: qsTrId("shortqts-param-choices-placeholder")
-                text: draftParam.choices
-                onTextChanged: draftParam.choices = text
+                text: choices
+                onTextChanged: choices = text
             }
 
             TextField {
@@ -176,11 +186,8 @@ Dialog {
                 //: Default value placeholder
                 //% "a4"
                 placeholderText: qsTrId("shortqts-param-default-placeholder")
-                text: draftParam.default
-                onTextChanged: {
-                    draftParam.default = text
-                    updatePreview()
-                }
+                text: defaultValue
+                onTextChanged: defaultValue = text
             }
 
             TextField {
@@ -191,8 +198,8 @@ Dialog {
                 //: Helper hint placeholder
                 //% "Target e-reader page size"
                 placeholderText: qsTrId("shortqts-param-hint-placeholder")
-                text: draftParam.hint
-                onTextChanged: draftParam.hint = text
+                text: hint
+                onTextChanged: hint = text
             }
 
             //: Section header
@@ -207,8 +214,8 @@ Dialog {
                 //: Required switch description
                 //% "Optional when left blank"
                 description: qsTrId("shortqts-param-required-description")
-                checked: draftParam.required
-                onCheckedChanged: draftParam.required = checked
+                checked: required
+                onCheckedChanged: required = checked
             }
 
             TextSwitch {
@@ -219,11 +226,8 @@ Dialog {
                 //: Quote switch description
                 //% "Wraps spaces and URLs safely"
                 description: qsTrId("shortqts-param-quote-description")
-                checked: draftParam.quote
-                onCheckedChanged: {
-                    draftParam.quote = checked
-                    updatePreview()
-                }
+                checked: quote
+                onCheckedChanged: quote = checked
             }
 
             TextSwitch {
@@ -234,8 +238,8 @@ Dialog {
                 //: Bind to share description
                 //% "Pre-fill this field when shared from another app"
                 description: qsTrId("shortqts-param-bindshare-description")
-                checked: draftParam.bindShare
-                onCheckedChanged: draftParam.bindShare = checked
+                checked: bindShare
+                onCheckedChanged: bindShare = checked
             }
 
             //: Shell preview header
@@ -243,13 +247,22 @@ Dialog {
             SectionHeader { text: qsTrId("shortqts-param-preview") }
 
             Label {
-                id: previewLabel
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 wrapMode: Text.Wrap
                 font.family: "monospace"
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryColor
+                text: {
+                    var f = flag.trim()
+                    var d = defaultValue.trim()
+                    var v = quote ? '"' + d + '"' : d
+                    if (mode === "switch")
+                        return f
+                    if (mode === "positional")
+                        return v
+                    return (f + " " + v).trim()
+                }
             }
 
             RemorseItem {
@@ -265,18 +278,5 @@ Dialog {
         }
 
         VerticalScrollDecorator { }
-    }
-
-    function updatePreview() {
-        var flag = (draftParam.flag || "").trim()
-        var def = (draftParam.default || "").trim()
-        var quote = draftParam.quote
-        var val = quote ? '"' + def + '"' : def
-        if (draftParam.mode === "switch")
-            previewLabel.text = flag
-        else if (draftParam.mode === "positional")
-            previewLabel.text = val
-        else
-            previewLabel.text = (flag + " " + val).trim()
     }
 }

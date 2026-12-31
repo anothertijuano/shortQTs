@@ -92,14 +92,49 @@ LauncherBackend::LauncherBackend(QObject *parent)
 QStringList LauncherBackend::iconChoices() const
 {
     return QStringList()
+        << QStringLiteral("icon-m-home")
+        << QStringLiteral("icon-m-back")
+        << QStringLiteral("icon-m-menu")
+        << QStringLiteral("icon-m-top-menu")
+        << QStringLiteral("icon-m-message")
+        << QStringLiteral("icon-m-mail")
+        << QStringLiteral("icon-m-phone")
+        << QStringLiteral("icon-m-camera")
+        << QStringLiteral("icon-m-image")
+        << QStringLiteral("icon-m-video")
+        << QStringLiteral("icon-m-note")
+        << QStringLiteral("icon-m-alarm")
+        << QStringLiteral("icon-m-bluetooth")
+        << QStringLiteral("icon-m-wlan")
+        << QStringLiteral("icon-m-gps")
+        << QStringLiteral("icon-m-keys")
+        << QStringLiteral("icon-m-battery")
+        << QStringLiteral("icon-m-about")
+        << QStringLiteral("icon-m-refresh")
+        << QStringLiteral("icon-m-clear")
+        << QStringLiteral("icon-m-stop")
+        << QStringLiteral("icon-m-pause")
+        << QStringLiteral("icon-m-next")
+        << QStringLiteral("icon-m-previous")
+        << QStringLiteral("icon-m-close")
+        << QStringLiteral("icon-m-accept")
+        << QStringLiteral("icon-m-favorite")
+        << QStringLiteral("icon-m-folder")
+        << QStringLiteral("icon-m-music")
+        << QStringLiteral("icon-m-headset")
+        << QStringLiteral("icon-m-location")
+        << QStringLiteral("icon-m-sync")
+        << QStringLiteral("icon-m-search")
+        << QStringLiteral("icon-m-add")
+        << QStringLiteral("icon-m-delete")
+        << QStringLiteral("icon-m-edit")
+        << QStringLiteral("icon-m-share")
+        << QStringLiteral("icon-m-link")
+        << QStringLiteral("icon-m-clipboard")
         << QStringLiteral("icon-m-document")
         << QStringLiteral("icon-m-file-note")
         << QStringLiteral("icon-m-file-document")
         << QStringLiteral("icon-m-file-formatted")
-        << QStringLiteral("icon-m-browser-javascript")
-        << QStringLiteral("icon-m-clipboard")
-        << QStringLiteral("icon-m-text-input")
-        << QStringLiteral("icon-m-keyboard")
         << QStringLiteral("icon-m-file-image")
         << QStringLiteral("icon-m-file-audio")
         << QStringLiteral("icon-m-file-video")
@@ -109,16 +144,11 @@ QStringList LauncherBackend::iconChoices() const
         << QStringLiteral("icon-m-cloud-upload")
         << QStringLiteral("icon-m-cloud-download")
         << QStringLiteral("icon-m-downloads")
-        << QStringLiteral("icon-m-sync")
-        << QStringLiteral("icon-m-link")
-        << QStringLiteral("icon-m-share")
-        << QStringLiteral("icon-m-music")
-        << QStringLiteral("icon-m-edit")
+        << QStringLiteral("icon-m-keyboard")
+        << QStringLiteral("icon-m-text-input")
+        << QStringLiteral("icon-m-browser-javascript")
         << QStringLiteral("icon-m-setting")
-        << QStringLiteral("icon-m-search")
-        << QStringLiteral("icon-m-play")
-        << QStringLiteral("icon-m-add")
-        << QStringLiteral("icon-m-delete");
+        << QStringLiteral("icon-m-play");
 }
 
 void LauncherBackend::setPendingRunId(const QString &id)
@@ -163,12 +193,7 @@ QVariantMap LauncherBackend::newLauncher() const
     l[QStringLiteral("share")] = false;
     l[QStringLiteral("mimeTypes")] = QStringLiteral("text/plain");
     l[QStringLiteral("feedback")] = QStringLiteral("terminal");
-
-    QVariantMap pos = newParam(QStringLiteral("positional"), QStringLiteral("file"));
-    pos[QStringLiteral("label")] = QStringLiteral("File or URL");
-    pos[QStringLiteral("flag")] = QStringLiteral("$1");
-    pos[QStringLiteral("bindShare")] = true;
-    l[QStringLiteral("params")] = QVariantList() << pos;
+    l[QStringLiteral("params")] = QVariantList(); // blank: no fields until parsed/added
     return l;
 }
 
@@ -485,6 +510,7 @@ bool LauncherBackend::writeDesktop(const QVariantMap &launcher)
     lines << QStringLiteral("Name=") + name;
     lines << QStringLiteral("Comment=ShortQTs launcher");
     lines << QStringLiteral("Icon=") + icon;
+    lines << QStringLiteral("X-Nemo-Application-Type=generic");
     lines << QStringLiteral("Exec=harbour-shortqts --run ") + id + (share ? QStringLiteral(" %U") : QString());
     lines << QStringLiteral("X-Nemo-Single-Instance=no");
     if (share) {

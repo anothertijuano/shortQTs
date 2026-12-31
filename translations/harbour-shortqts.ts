@@ -43,6 +43,10 @@
         <source>%1 launcher(s)</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="shortqts-custom-icon">
+        <source>Use custom icon image…</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="shortqts-delete">
         <source>Delete</source>
         <translation type="unfinished"></translation>
@@ -60,7 +64,11 @@
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-empty">
-        <source>No launchers yet — pull down to add a script</source>
+        <source>No launchers yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="shortqts-empty-hint">
+        <source>Pull down to create a launcher or scan ~/.local/bin for scripts</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-exit">
@@ -109,6 +117,14 @@
     </message>
     <message id="shortqts-field-script-placeholder">
         <source>~/.local/bin/my-tool</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="shortqts-fields-empty">
+        <source>No flags or arguments mapped yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="shortqts-fields-empty-hint">
+        <source>Select a script above to auto-parse --help, or add fields manually below.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-finished-toast">
@@ -257,6 +273,10 @@
     </message>
     <message id="shortqts-preview">
         <source>Generated command</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="shortqts-preview-empty">
+        <source>Select an executable path to preview the command</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-ready">
