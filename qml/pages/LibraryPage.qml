@@ -166,7 +166,6 @@ Page {
                 MenuItem {
                     text: qsTrId("shortqts-delete")
                     onClicked: remorsePopup.execute(
-                                   row,
                                    //% "Deleting"
                                    qsTrId("shortqts-deleting"),
                                    function() { backend.deleteLauncher(item.id) })

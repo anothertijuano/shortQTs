@@ -60,6 +60,21 @@ QString controlForFlag(const QString &flag)
     return QStringLiteral("text");
 }
 
+// ELF magic: run binaries directly; run everything else (scripts) via sh so a
+// broken shebang (e.g. a typo in "#!...env bash") doesn't prevent startup.
+bool isElfBinary(const QString &path)
+{
+    QFile f(path);
+    if (!f.open(QIODevice::ReadOnly))
+        return false;
+    const QByteArray magic = f.read(4);
+    return magic.size() == 4
+        && static_cast<unsigned char>(magic.at(0)) == 0x7f
+        && magic.at(1) == 'E'
+        && magic.at(2) == 'L'
+        && magic.at(3) == 'F';
+}
+
 } // namespace
 
 LauncherBackend::LauncherBackend(QObject *parent)
@@ -79,7 +94,7 @@ LauncherBackend::LauncherBackend(QObject *parent)
         if (e == QProcess::FailedToStart) {
             m_running = false;
             emit runningChanged();
-            emit failedToStart(QStringLiteral("Could not start the script."));
+            emit failedToStart(QStringLiteral("Could not start the script: ") + m_runProcess->errorString());
         }
     });
 
@@ -318,7 +333,7 @@ void LauncherBackend::run(const QVariantMap &launcher, const QVariantMap &values
     m_running = true;
     emit runningChanged();
 
-    if (QFileInfo(program).isExecutable()) {
+    if (isElfBinary(program)) {
         m_runProcess->start(program, args);
     } else {
         QStringList shArgs;
