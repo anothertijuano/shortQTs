@@ -8,6 +8,7 @@
 #include <QJsonObject>
 #include <QRegularExpression>
 #include <QSaveFile>
+#include <QSet>
 #include <QStandardPaths>
 #include <QUuid>
 
@@ -19,7 +20,7 @@ namespace {
 QString flagToLabel(const QString &flag)
 {
     QString s = flag;
-    while (s.startsWith(QLatin1Char('-')))
+    while (s.startsWith(QStringLiteral("-")))
         s.remove(0, 1);
     s.replace(QLatin1Char('-'), QLatin1Char(' '));
     s.replace(QLatin1Char('_'), QLatin1Char(' '));
@@ -36,7 +37,7 @@ bool flagTakesValue(const QString &line, const QString &flag)
     if (idx < 0)
         return false;
     const QString rest = line.mid(idx + flag.length());
-    if (rest.startsWith(QLatin1Char('=')))
+    if (rest.startsWith(QStringLiteral("=")))
         return true;
     static const QRegularExpression placeholder(QStringLiteral("[<\\[(][^>\\])]*[>\\])]"));
     if (placeholder.match(rest).hasMatch())
@@ -429,7 +430,7 @@ QString LauncherBackend::shellQuote(const QString &s)
 
 QString LauncherBackend::expandTilde(QString path)
 {
-    if (path.startsWith(QLatin1String("~/")) || path == QLatin1String("~"))
+    if (path.startsWith(QStringLiteral("~/")) || path == QStringLiteral("~"))
         path.replace(0, 1, QDir::homePath());
     return path;
 }
