@@ -147,6 +147,10 @@
         <source>Finished (exit %1)</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="shortqts-icon-color">
+        <source>Background color</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="shortqts-kind-flag">
         <source>Named flag</source>
         <translation type="unfinished"></translation>

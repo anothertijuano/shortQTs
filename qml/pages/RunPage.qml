@@ -39,8 +39,8 @@ Page {
         if (param.bindShare && initialShareValue !== "")
             return initialShareValue
         if (param.control === "switch")
-            return (param.default === "true" || param.default === true)
-        return param.default || ""
+            return (param.defaultValue === "true" || param.defaultValue === true)
+        return param.defaultValue || ""
     }
 
     function doRun() {
@@ -118,14 +118,14 @@ Page {
             }
         }
 
-        PageHeader {
-            title: launcher.name || ""
-            description: launcher.script || ""
-        }
-
         Column {
             id: column
             width: parent.width
+
+            PageHeader {
+                title: launcher.name || ""
+                description: launcher.script || ""
+            }
 
             Repeater {
                 model: launcher.params
@@ -149,7 +149,7 @@ Page {
                         visible: !isSwitch && !isChoice
                         width: parent.width
                         label: param.label + (param.flag ? " (" + param.flag + ")" : "")
-                        placeholderText: param.hint || param.label || ""
+                        placeholderText: param.label || ""
                         text: values[param.id] || ""
                         onTextChanged: updateValue(param.id, text)
                         Component.onCompleted: updateValue(param.id, initialFor(param))

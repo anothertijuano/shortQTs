@@ -10,7 +10,8 @@ CONFIG += \
     link_pkgconfig
 
 PKGCONFIG += \
-    sailfishapp
+    sailfishapp \
+    Qt5Svg
 
 SOURCES += \
     src/harbour-shortqts.cpp \
@@ -30,10 +31,11 @@ DISTFILES += \
 
 SAILFISHAPP_ICONS = 86x86
 
-# Shipped Material launcher icons, referenced by generated .desktop files.
-material_icons.files = $$files(icons/material/*.png)
-material_icons.path = /usr/share/$${TARGET}/icons/material
-INSTALLS += material_icons
+# Shipped Material glyphs (Google's SVG assets), composited at runtime onto
+# the user-chosen colour and the Sailfish squircle shape.
+glyphs.files = $$files(icons/glyphs/*.svg)
+glyphs.path = /usr/share/$${TARGET}/icons/glyphs
+INSTALLS += glyphs
 
 # ID-based translations. The translations/ directory must exist before the first
 # build so lupdate can write the .ts; it is committed here.

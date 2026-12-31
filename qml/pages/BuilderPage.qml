@@ -14,6 +14,7 @@ Dialog {
     property string name: ""
     property string script: ""
     property string icon: "icon-m-document"
+    property string iconColor: "#006973"
     property bool share: false
     property string mimeTypes: "text/plain"
     property string feedback: "terminal"
@@ -28,6 +29,7 @@ Dialog {
             name = launcher.name || ""
             script = launcher.script || ""
             icon = launcher.icon || "icon-m-document"
+            iconColor = launcher.iconColor || "#006973"
             share = launcher.share || false
             mimeTypes = launcher.mimeTypes || "text/plain"
             feedback = launcher.feedback || "terminal"
@@ -38,6 +40,7 @@ Dialog {
             name = ""
             script = ""
             icon = fresh.icon
+            iconColor = fresh.iconColor || "#006973"
             share = false
             mimeTypes = "text/plain"
             feedback = "terminal"
@@ -54,6 +57,7 @@ Dialog {
             name: name,
             script: script,
             icon: icon,
+            iconColor: iconColor,
             share: share,
             mimeTypes: mimeTypes,
             feedback: feedback,
@@ -130,11 +134,19 @@ Dialog {
                     height: Theme.iconSizeLauncher
                     onClicked: pickIcon()
 
-                    Image {
+                    Rectangle {
                         anchors.centerIn: parent
-                        source: iconSource()
                         width: Theme.iconSizeLauncher
                         height: Theme.iconSizeLauncher
+                        color: isGlyph() ? iconColor : "transparent"
+                        radius: isGlyph() ? width / 3 : 0
+
+                        Image {
+                            anchors.centerIn: parent
+                            source: iconSource()
+                            width: Theme.iconSizeLauncher
+                            height: Theme.iconSizeLauncher
+                        }
                     }
                 }
 
@@ -408,12 +420,17 @@ Dialog {
         return "image://theme/" + icon
     }
 
+    function isGlyph() {
+        return icon.indexOf("/icons/glyphs/") >= 0
+    }
+
     function buildDraft() {
         return {
             id: launcherId,
             name: name,
             script: script,
             icon: icon,
+            iconColor: iconColor,
             share: share,
             mimeTypes: mimeTypes,
             feedback: feedback,
@@ -426,8 +443,8 @@ Dialog {
         for (var i = 0; i < params.length; i++) {
             var p = params[i]
             v[p.id] = (p.control === "switch")
-                        ? (p.default === "true" || p.default === true)
-                        : (p.default || "")
+                        ? (p.defaultValue === "true" || p.defaultValue === true)
+                        : (p.defaultValue || "")
         }
         return v
     }
@@ -478,8 +495,11 @@ Dialog {
 
     function pickIcon() {
         var d = iconPickerComponent.createObject(dialog)
+        d.initial = icon
+        d.initialColor = iconColor
         d.accepted.connect(function() {
             icon = d.result
+            iconColor = d.color
         })
         d.open()
     }

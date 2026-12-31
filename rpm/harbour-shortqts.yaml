@@ -21,8 +21,10 @@ Builder: qmake5
 PkgConfigBR:
   - sailfishapp >= 1.0.2
   - Qt5Core
+  - Qt5Gui
   - Qt5Qml
   - Qt5Quick
+  - Qt5Svg
 
 # lupdate/lrelease for the ID-based translations.
 PkgBR:

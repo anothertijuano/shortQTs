@@ -13,6 +13,11 @@
 #include <QUuid>
 
 #include <QDebug>
+#include <QImage>
+#include <QPainter>
+#include <QPainterPath>
+#include <QSvgRenderer>
+#include <cmath>
 
 namespace {
 
@@ -140,94 +145,38 @@ LauncherBackend::LauncherBackend(QObject *parent)
 QStringList LauncherBackend::iconChoices() const
 {
     return QStringList()
-        << QStringLiteral("icon-m-home")
-        << QStringLiteral("icon-m-back")
-        << QStringLiteral("icon-m-menu")
-        << QStringLiteral("icon-m-top-menu")
-        << QStringLiteral("icon-m-message")
-        << QStringLiteral("icon-m-mail")
-        << QStringLiteral("icon-m-phone")
-        << QStringLiteral("icon-m-camera")
-        << QStringLiteral("icon-m-image")
-        << QStringLiteral("icon-m-video")
-        << QStringLiteral("icon-m-note")
-        << QStringLiteral("icon-m-alarm")
-        << QStringLiteral("icon-m-bluetooth")
-        << QStringLiteral("icon-m-wlan")
-        << QStringLiteral("icon-m-gps")
-        << QStringLiteral("icon-m-keys")
-        << QStringLiteral("icon-m-battery")
-        << QStringLiteral("icon-m-about")
-        << QStringLiteral("icon-m-refresh")
-        << QStringLiteral("icon-m-clear")
-        << QStringLiteral("icon-m-stop")
-        << QStringLiteral("icon-m-pause")
-        << QStringLiteral("icon-m-next")
-        << QStringLiteral("icon-m-previous")
-        << QStringLiteral("icon-m-close")
-        << QStringLiteral("icon-m-accept")
-        << QStringLiteral("icon-m-favorite")
-        << QStringLiteral("icon-m-folder")
-        << QStringLiteral("icon-m-music")
-        << QStringLiteral("icon-m-headset")
-        << QStringLiteral("icon-m-location")
-        << QStringLiteral("icon-m-sync")
-        << QStringLiteral("icon-m-search")
-        << QStringLiteral("icon-m-add")
-        << QStringLiteral("icon-m-delete")
-        << QStringLiteral("icon-m-edit")
-        << QStringLiteral("icon-m-share")
-        << QStringLiteral("icon-m-link")
-        << QStringLiteral("icon-m-clipboard")
-        << QStringLiteral("icon-m-document")
-        << QStringLiteral("icon-m-file-note")
-        << QStringLiteral("icon-m-file-document")
-        << QStringLiteral("icon-m-file-formatted")
-        << QStringLiteral("icon-m-file-image")
-        << QStringLiteral("icon-m-file-audio")
-        << QStringLiteral("icon-m-file-video")
-        << QStringLiteral("icon-m-file-pdf")
-        << QStringLiteral("icon-m-file-folder")
-        << QStringLiteral("icon-m-file-archive-folder")
-        << QStringLiteral("icon-m-cloud-upload")
-        << QStringLiteral("icon-m-cloud-download")
-        << QStringLiteral("icon-m-downloads")
-        << QStringLiteral("icon-m-keyboard")
-        << QStringLiteral("icon-m-text-input")
-        << QStringLiteral("icon-m-browser-javascript")
-        << QStringLiteral("icon-m-setting")
-        << QStringLiteral("icon-m-play")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/menu_book.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/graphic_eq.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/terminal.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/search.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/share.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/folder_open.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/add.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/play_arrow.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/content_paste.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/link.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/download.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/upload.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/sync.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/settings.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/delete.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/edit.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/note.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/description.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/image.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/audio_file.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/video_file.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/picture_as_pdf.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/save.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/home.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/photo_size_select_small.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/auto_fix_high.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/refresh.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/open_in_new.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/archive.png")
-        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/bookmark.png");
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/menu_book.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/graphic_eq.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/terminal.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/search.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/share.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/folder_open.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/add.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/play_arrow.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/content_paste.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/link.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/download.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/upload.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/sync.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/settings.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/delete.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/edit.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/note.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/description.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/image.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/audio_file.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/video_file.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/picture_as_pdf.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/save.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/home.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/photo_size_select_small.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/auto_fix_high.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/refresh.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/open_in_new.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/archive.svg")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/glyphs/bookmark.svg");
 }
+
 
 void LauncherBackend::setPendingRunId(const QString &id)
 {
@@ -295,7 +244,7 @@ QVariantMap LauncherBackend::newParam(const QString &mode, const QString &contro
     p[QStringLiteral("mode")] = mode;
     p[QStringLiteral("control")] = control;
     p[QStringLiteral("choices")] = QString();
-    p[QStringLiteral("default")] = QString();
+    p[QStringLiteral("defaultValue")] = QString();
     p[QStringLiteral("hint")] = QString();
     p[QStringLiteral("required")] = false;
     p[QStringLiteral("quote")] = true;
@@ -457,6 +406,78 @@ QStringList LauncherBackend::mimeChoices() const
     out.sort();
     return out;
 }
+QStringList LauncherBackend::colorChoices() const
+{
+    return QStringList()
+        << QStringLiteral("#006973")
+        << QStringLiteral("#0b57d0")
+        << QStringLiteral("#2e7d32")
+        << QStringLiteral("#c62828")
+        << QStringLiteral("#e65100")
+        << QStringLiteral("#6a1b9a")
+        << QStringLiteral("#ad1457")
+        << QStringLiteral("#283593")
+        << QStringLiteral("#00695c")
+        << QStringLiteral("#4e342e")
+        << QStringLiteral("#455a64")
+        << QStringLiteral("#1b5e20")
+        << QStringLiteral("#880e4f")
+        << QStringLiteral("#0d47a1")
+        << QStringLiteral("#bf360c")
+        << QStringLiteral("#37474f");
+}
+
+QString LauncherBackend::generateIcon(const QString &glyphPath, const QString &colorHex)
+{
+    const int size = 86;
+    QImage img(size, size, QImage::Format_ARGB32_Premultiplied);
+    img.fill(Qt::transparent);
+    QPainter p(&img);
+    p.setRenderHint(QPainter::Antialiasing, true);
+
+    // Sailfish squircle (superellipse) background.
+    const double a = size / 2.0 - 1.5;
+    const double n = 2.7;
+    const double pi = 3.14159265358979323846;
+    QPolygonF poly;
+    const int steps = 256;
+    for (int i = 0; i < steps; ++i) {
+        const double t = 2.0 * pi * i / steps;
+        const double ct = cos(t);
+        const double st = sin(t);
+        const double x = pow(fabs(ct), 2.0 / n) * (ct < 0 ? -1.0 : 1.0) * a;
+        const double y = pow(fabs(st), 2.0 / n) * (st < 0 ? -1.0 : 1.0) * a;
+        poly << QPointF(size / 2.0 + x, size / 2.0 + y);
+    }
+    QPainterPath path;
+    path.addPolygon(poly);
+    path.closeSubpath();
+    p.fillPath(path, QColor(colorHex));
+
+    // White glyph (Google's SVG) on top.
+    const int glyphSize = 52;
+    QSvgRenderer renderer(glyphPath);
+    if (renderer.isValid()) {
+        QImage glyph(glyphSize, glyphSize, QImage::Format_ARGB32_Premultiplied);
+        glyph.fill(Qt::transparent);
+        QPainter gp(&glyph);
+        gp.setRenderHint(QPainter::Antialiasing, true);
+        renderer.render(&gp);
+        gp.end();
+        p.drawImage((size - glyphSize) / 2, (size - glyphSize) / 2, glyph);
+    }
+    p.end();
+
+    const QString outDir = dataDirInternal() + QStringLiteral("/icons");
+    QDir().mkpath(outDir);
+    const QString out = outDir + QStringLiteral("/")
+        + QFileInfo(glyphPath).baseName() + QStringLiteral("-")
+        + QString(colorHex).remove(QLatin1Char('#')).left(6)
+        + QStringLiteral(".png");
+    img.save(out);
+    return out;
+}
+
 
 QString LauncherBackend::dataDir() const
 {
@@ -529,12 +550,12 @@ void LauncherBackend::onHelpFinished(int, QProcess::ExitStatus)
                 p = newParam(QStringLiteral("flag"), controlForFlag(flag));
                 p[QStringLiteral("flag")] = flag;
                 p[QStringLiteral("label")] = flagToLabel(flag);
-                p[QStringLiteral("hint")] = QStringLiteral("Parsed from --help");
+                p[QStringLiteral("hint")] = QString();
             } else {
                 p = newParam(QStringLiteral("switch"), QStringLiteral("switch"));
                 p[QStringLiteral("flag")] = flag;
                 p[QStringLiteral("label")] = flagToLabel(flag);
-                p[QStringLiteral("hint")] = QStringLiteral("Boolean flag");
+                p[QStringLiteral("hint")] = QString();
             }
             params << p;
         }
@@ -629,6 +650,9 @@ bool LauncherBackend::writeDesktop(const QVariantMap &launcher)
     QString icon = launcher.value(QStringLiteral("icon")).toString();
     if (icon.isEmpty())
         icon = QStringLiteral("icon-m-document");
+    const QString color = launcher.value(QStringLiteral("iconColor")).toString();
+    if (!color.isEmpty() && icon.contains(QStringLiteral("/icons/glyphs/")))
+        icon = generateIcon(icon, color);
     const bool share = launcher.value(QStringLiteral("share")).toBool();
 
     QDir().mkpath(applicationsDir());

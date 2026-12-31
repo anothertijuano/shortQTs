@@ -28,7 +28,7 @@ Dialog {
         mode = param.mode || "flag"
         control = param.control || "text"
         choices = param.choices || ""
-        defaultValue = param.default || ""
+        defaultValue = param.defaultValue || ""
         hint = param.hint || ""
         required = param.required || false
         quote = param.quote !== undefined ? param.quote : true
@@ -38,12 +38,14 @@ Dialog {
     }
 
     onAccepted: {
+        var modes = [ "flag", "switch", "positional" ]
+        var controls = [ "combobox", "text", "file", "folder", "switch" ]
         param.label = label
         param.flag = flag
-        param.mode = mode
-        param.control = control
+        param.mode = (kindCombo.currentIndex >= 0 && kindCombo.currentIndex < modes.length) ? modes[kindCombo.currentIndex] : "flag"
+        param.control = (controlCombo.currentIndex >= 0 && controlCombo.currentIndex < controls.length) ? controls[controlCombo.currentIndex] : "text"
         param.choices = choices
-        param.default = defaultValue
+        param.defaultValue = defaultValue
         param.hint = hint
         param.required = required
         param.quote = quote
