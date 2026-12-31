@@ -102,7 +102,7 @@ Page {
                 id: rowIcon
                 x: Theme.horizontalPageMargin
                 anchors.verticalCenter: parent.verticalCenter
-                source: "image://theme/" + item.icon
+                source: item.icon.indexOf("/") >= 0 ? "file://" + item.icon : "image://theme/" + item.icon
                 width: Theme.iconSizeMedium
                 height: Theme.iconSizeMedium
             }

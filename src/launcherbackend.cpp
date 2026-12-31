@@ -148,7 +148,37 @@ QStringList LauncherBackend::iconChoices() const
         << QStringLiteral("icon-m-text-input")
         << QStringLiteral("icon-m-browser-javascript")
         << QStringLiteral("icon-m-setting")
-        << QStringLiteral("icon-m-play");
+        << QStringLiteral("icon-m-play")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/menu_book.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/graphic_eq.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/terminal.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/search.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/share.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/folder_open.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/add.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/play_arrow.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/content_paste.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/link.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/download.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/upload.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/sync.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/settings.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/delete.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/edit.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/note.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/description.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/image.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/audio_file.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/video_file.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/picture_as_pdf.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/save.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/home.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/photo_size_select_small.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/auto_fix_high.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/refresh.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/open_in_new.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/archive.png")
+        << QStringLiteral("/usr/share/harbour-shortqts/icons/material/bookmark.png");
 }
 
 void LauncherBackend::setPendingRunId(const QString &id)
@@ -510,14 +540,14 @@ bool LauncherBackend::writeDesktop(const QVariantMap &launcher)
     lines << QStringLiteral("Name=") + name;
     lines << QStringLiteral("Comment=ShortQTs launcher");
     lines << QStringLiteral("Icon=") + icon;
-    lines << QStringLiteral("X-Nemo-Application-Type=generic");
+    lines << QStringLiteral("X-Nemo-Application-Type=silica-qt5");
     lines << QStringLiteral("Exec=harbour-shortqts --run ") + id + (share ? QStringLiteral(" %U") : QString());
     lines << QStringLiteral("X-Nemo-Single-Instance=no");
     if (share) {
         QStringList mimes;
         const QString mimeStr = launcher.value(QStringLiteral("mimeTypes")).toString();
         const QStringList parts = mimeStr.split(
-            QRegularExpression(QStringLiteral("[,;]\\s*")), QString::SkipEmptyParts);
+            QRegularExpression(QStringLiteral("[,;\\s]+")), QString::SkipEmptyParts);
         for (const QString &s : parts) {
             const QString t = s.trimmed();
             if (!t.isEmpty())

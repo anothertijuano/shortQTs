@@ -51,7 +51,7 @@ Page {
                 if (v === undefined || v === "" || v === false) {
                     //: Required field missing notice
                     //% "%1 is required"
-                    notice.show(qsTrId("shortqts-required-missing").arg(p.label))
+                    Notices.show(qsTrId("shortqts-required-missing").arg(p.label))
                     return
                 }
             }
@@ -82,7 +82,7 @@ Page {
             if (launcher.feedback === "toast") {
                 //: Toast on completion
                 //% "Finished (exit %1)"
-                notice.show(qsTrId("shortqts-finished-toast").arg(exitCode))
+                Notices.show(qsTrId("shortqts-finished-toast").arg(exitCode))
             }
         }
         onFailedToStart: {
@@ -91,13 +91,6 @@ Page {
             //% "ready"
             status = qsTrId("shortqts-ready")
         }
-    }
-
-    Notices {
-        id: notice
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: Theme.paddingLarge
     }
 
     SilicaFlickable {

@@ -35,7 +35,7 @@ Dialog {
 
             Image {
                 anchors.centerIn: parent
-                source: "image://theme/" + modelData
+                source: modelData.indexOf("/") >= 0 ? "file://" + modelData : "image://theme/" + modelData
                 width: Theme.iconSizeMedium
                 height: Theme.iconSizeMedium
             }
