@@ -15,7 +15,8 @@ jobs:
       matrix:
         arch: [ aarch64, armv7hl ]
     steps:
-      - uses: actions/checkout@v4
+      # v6.0.3+ is required: this repo uses the SHA-256 object format.
+      - uses: actions/checkout@v6.0.3
 
       - name: Build (${{ matrix.arch }})
         uses: coderus/github-sfos-build@sfos5
