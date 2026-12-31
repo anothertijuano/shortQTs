@@ -32,6 +32,7 @@ SAILFISHAPP_ICONS = 86x86
 
 # ID-based translations. The translations/ directory must exist before the first
 # build so lupdate can write the .ts; it is committed here.
+CONFIG += sailfishapp_i18n
 CONFIG += sailfishapp_i18n_idbased
 
 TRANSLATIONS += \

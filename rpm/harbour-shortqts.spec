@@ -8,7 +8,7 @@ Version:    0.1.0
 Release:    1
 Group:      Qt/Qt
 License:    MIT
-URL:        https://github.com/aaod/harbour-shortqts
+URL:        https://github.com/anothertijuano/shortQTs
 Source0:    %{name}-%{version}.tar.bz2
 Requires:   sailfishsilica-qt5 >= 0.10.9
 BuildRequires:  pkgconfig(sailfishapp) >= 1.0.2
@@ -40,7 +40,6 @@ desktop-file-install --delete-original \
 
 %files
 %defattr(-,root,root,-)
-%license LICENSE
 %{_bindir}
 %{_datadir}/%{name}
 %{_datadir}/applications/%{name}.desktop

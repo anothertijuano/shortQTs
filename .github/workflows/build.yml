@@ -1,8 +1,10 @@
 name: Build
 
 on:
+  # Build every push (throwaway branches too) and PRs to main; squash-merge to
+  # main is the release signal.
   push:
-    branches: [ main ]
+    branches: [ '**' ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
