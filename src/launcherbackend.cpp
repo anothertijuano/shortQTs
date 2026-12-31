@@ -75,6 +75,39 @@ bool isElfBinary(const QString &path)
         && magic.at(3) == 'F';
 }
 
+// Classify an executable for the scan page.
+QString detectFileType(const QString &path)
+{
+    if (isElfBinary(path))
+        return QStringLiteral("ELF binary");
+    QFile f(path);
+    if (f.open(QIODevice::ReadOnly)) {
+        const QString first = QString::fromUtf8(f.readLine()).trimmed();
+        if (first.startsWith(QLatin1String("#!"))) {
+            if (first.contains(QLatin1String("bash")))
+                return QStringLiteral("bash script");
+            if (first.contains(QLatin1String("python")))
+                return QStringLiteral("python3");
+            if (first.contains(QLatin1String("sh")))
+                return QStringLiteral("shell script");
+            return QStringLiteral("script");
+        }
+    }
+    return QStringLiteral("script");
+}
+
+// Human-readable size (B / KB / MB / GB).
+QString humanSize(qint64 bytes)
+{
+    if (bytes < 1024)
+        return QString::number(bytes) + QStringLiteral(" B");
+    if (bytes < 1024 * 1024)
+        return QString::number(bytes / 1024.0, 'f', 1) + QStringLiteral(" KB");
+    if (bytes < 1024LL * 1024 * 1024)
+        return QString::number(bytes / (1024.0 * 1024.0), 'f', 1) + QStringLiteral(" MB");
+    return QString::number(bytes / (1024.0 * 1024.0 * 1024.0), 'f', 1) + QStringLiteral(" GB");
+}
+
 } // namespace
 
 LauncherBackend::LauncherBackend(QObject *parent)
@@ -228,6 +261,17 @@ QVariantMap LauncherBackend::launcherById(const QString &id) const
     return QVariantMap();
 }
 
+QVariantMap LauncherBackend::launcherByScript(const QString &path) const
+{
+    const QString norm = expandTilde(path);
+    for (const QVariant &v : m_launchers) {
+        const QVariantMap m = v.toMap();
+        if (expandTilde(m.value(QStringLiteral("script")).toString()) == norm)
+            return m;
+    }
+    return QVariantMap();
+}
+
 QVariantMap LauncherBackend::newLauncher() const
 {
     QVariantMap l;
@@ -350,20 +394,32 @@ void LauncherBackend::cancel()
     }
 }
 
-QVariantList LauncherBackend::scanBin() const
+QVariantList LauncherBackend::scanBin(const QString &dir) const
 {
     QVariantList out;
-    const QDir dir(QDir::homePath() + QStringLiteral("/.local/bin"));
-    if (!dir.exists())
+    const QDir d(expandTilde(dir));
+    if (!d.exists())
         return out;
-    const QFileInfoList entries = dir.entryInfoList(QDir::Files | QDir::Executable, QDir::Name);
+    const QFileInfoList entries = d.entryInfoList(QDir::Files | QDir::Executable, QDir::Name);
     for (const QFileInfo &entry : entries) {
         QVariantMap m;
         m[QStringLiteral("name")] = entry.fileName();
-        m[QStringLiteral("path")] = QStringLiteral("~/.local/bin/") + entry.fileName();
+        m[QStringLiteral("path")] = entry.absoluteFilePath();
+        m[QStringLiteral("type")] = detectFileType(entry.absoluteFilePath());
+        m[QStringLiteral("size")] = humanSize(entry.size());
+        m[QStringLiteral("bridged")] = isBridged(entry.absoluteFilePath());
         out << m;
     }
     return out;
+}
+
+bool LauncherBackend::isBridged(const QString &path) const
+{
+    for (const QVariant &v : m_launchers) {
+        if (expandTilde(v.toMap().value(QStringLiteral("script")).toString()) == path)
+            return true;
+    }
+    return false;
 }
 
 void LauncherBackend::parseHelp(const QString &script)

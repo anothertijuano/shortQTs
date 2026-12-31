@@ -47,6 +47,7 @@ public:
 
     Q_INVOKABLE void refresh();
     Q_INVOKABLE QVariantMap launcherById(const QString &id) const;
+    Q_INVOKABLE QVariantMap launcherByScript(const QString &path) const;
     Q_INVOKABLE QVariantMap newLauncher() const;
     Q_INVOKABLE QVariantMap newParam(const QString &mode = QStringLiteral("flag"),
                                      const QString &control = QStringLiteral("text")) const;
@@ -58,7 +59,7 @@ public:
     Q_INVOKABLE void run(const QVariantMap &launcher, const QVariantMap &values);
     Q_INVOKABLE void cancel();
 
-    Q_INVOKABLE QVariantList scanBin() const;
+    Q_INVOKABLE QVariantList scanBin(const QString &dir) const;
     Q_INVOKABLE void parseHelp(const QString &script);
     Q_INVOKABLE QStringList mimeChoices() const;
 
@@ -86,6 +87,7 @@ private:
     QStringList buildArgs(const QVariantMap &launcher, const QVariantMap &values, bool shellQuote) const;
     static QString shellQuote(const QString &s);
     static QString expandTilde(QString path);
+    bool isBridged(const QString &path) const;
 
     bool load();
     bool save();

@@ -7,8 +7,16 @@
         <source>Accept</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="shortqts-add-folder">
+        <source>Add custom folder</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="shortqts-add-param">
         <source>Add flag or argument</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="shortqts-bridged">
+        <source>bridged</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-cancel">
@@ -125,6 +133,10 @@
     </message>
     <message id="shortqts-fields-empty-hint">
         <source>Select a script above to auto-parse --help, or add fields manually below.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="shortqts-filter-bin">
+        <source>Filter executables</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-filter-mime">
@@ -328,7 +340,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-scan-empty">
-        <source>No executables found in ~/.local/bin</source>
+        <source>No executables match that filter.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="shortqts-scan-item">
+        <source>%1 · %2 · %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="shortqts-scan-subtitle">
+        <source>%1 executable(s) · %2 unbridged</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-scan-title">
@@ -361,6 +381,10 @@
     </message>
     <message id="shortqts-subtitle">
         <source>~/.local/bin · %1 launcher(s)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="shortqts-tap-to-bridge">
+        <source>tap to bridge</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-title">
