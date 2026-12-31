@@ -60,6 +60,7 @@ public:
 
     Q_INVOKABLE QVariantList scanBin() const;
     Q_INVOKABLE void parseHelp(const QString &script);
+    Q_INVOKABLE QStringList mimeChoices() const;
 
     Q_INVOKABLE QString dataDir() const;
     Q_INVOKABLE QString applicationsDir() const;

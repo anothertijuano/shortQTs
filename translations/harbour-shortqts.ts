@@ -19,6 +19,10 @@
         <source>Clear terminal log</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="shortqts-clear-mime">
+        <source>Clear selection</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="shortqts-control-combobox">
         <source>ComboBox</source>
         <translation type="unfinished"></translation>
@@ -99,16 +103,12 @@
         <source>MIME types</source>
         <translation type="unfinished"></translation>
     </message>
-    <message id="shortqts-field-mime-placeholder">
-        <source>text/markdown, text/html, x-scheme-handler/http</source>
-        <translation type="unfinished"></translation>
-    </message>
     <message id="shortqts-field-name">
         <source>App grid name (.desktop)</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-field-name-placeholder">
-        <source>x2epub</source>
+        <source>my-tool</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-field-script">
@@ -125,6 +125,10 @@
     </message>
     <message id="shortqts-fields-empty-hint">
         <source>Select a script above to auto-parse --help, or add fields manually below.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="shortqts-filter-mime">
+        <source>Filter MIME types</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-finished-toast">
@@ -159,6 +163,14 @@
         <source>New launcher</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="shortqts-no-mime">
+        <source>No matching types</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="shortqts-none">
+        <source>None</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="shortqts-param-bindshare">
         <source>Bind to Sailfish Share input</source>
         <translation type="unfinished"></translation>
@@ -172,7 +184,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-param-choices-placeholder">
-        <source>a4, kobo, kindle</source>
+        <source>opt1, opt2, opt3</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-param-control">
@@ -188,7 +200,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-param-default-placeholder">
-        <source>a4</source>
+        <source>default</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-param-flag">
@@ -196,7 +208,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-param-flag-placeholder">
-        <source>-profile</source>
+        <source>--flag</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-param-hint">
@@ -204,7 +216,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-param-hint-placeholder">
-        <source>Target e-reader page size</source>
+        <source>Help text shown to the user</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-param-kind">
@@ -220,7 +232,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-param-label-placeholder">
-        <source>Page profile</source>
+        <source>e.g. Output format</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-param-preview">
@@ -281,6 +293,10 @@
     </message>
     <message id="shortqts-ready">
         <source>ready</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="shortqts-remove">
+        <source>Remove</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-required-missing">

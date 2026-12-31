@@ -374,6 +374,34 @@ void LauncherBackend::parseHelp(const QString &script)
     m_helpProcess->start(expandTilde(script), QStringList() << QStringLiteral("--help"));
 }
 
+QStringList LauncherBackend::mimeChoices() const
+{
+    QStringList out;
+    QFile f(QStringLiteral("/usr/share/mime/types"));
+    if (f.open(QIODevice::ReadOnly)) {
+        while (!f.atEnd()) {
+            const QString line = QString::fromUtf8(f.readLine()).trimmed();
+            if (!line.isEmpty() && !out.contains(line))
+                out << line;
+        }
+    }
+    // Common URL schemes, which live outside the MIME type list.
+    const QStringList schemes = QStringList()
+        << QStringLiteral("x-scheme-handler/http")
+        << QStringLiteral("x-scheme-handler/https")
+        << QStringLiteral("x-scheme-handler/mailto")
+        << QStringLiteral("x-scheme-handler/tel")
+        << QStringLiteral("x-scheme-handler/sms")
+        << QStringLiteral("x-scheme-handler/ftp")
+        << QStringLiteral("x-scheme-handler/rtsp")
+        << QStringLiteral("x-scheme-handler/geo");
+    for (const QString &s : schemes)
+        if (!out.contains(s))
+            out << s;
+    out.sort();
+    return out;
+}
+
 QString LauncherBackend::dataDir() const
 {
     return dataDirInternal();

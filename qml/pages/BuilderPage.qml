@@ -149,7 +149,7 @@ Dialog {
                         //% "App grid name (.desktop)"
                         label: qsTrId("shortqts-field-name")
                         //: App grid name placeholder
-                        //% "x2epub"
+                        //% "my-tool"
                         placeholderText: qsTrId("shortqts-field-name-placeholder")
                         text: name
                         onTextChanged: name = text
@@ -279,6 +279,21 @@ Dialog {
                     }
 
                     onClicked: editParam(param)
+
+                    menu: ContextMenu {
+                        MenuItem {
+                            //: Edit parameter
+                            //% "Edit"
+                            text: qsTrId("shortqts-edit")
+                            onClicked: editParam(param)
+                        }
+                        MenuItem {
+                            //: Remove parameter
+                            //% "Remove"
+                            text: qsTrId("shortqts-remove")
+                            onClicked: removeParam(param)
+                        }
+                    }
                 }
             }
 
@@ -327,17 +342,16 @@ Dialog {
                 onCheckedChanged: share = checked
             }
 
-            TextField {
+            ValueButton {
                 visible: share
                 width: parent.width
-                //: MIME types field label
+                //: MIME types label
                 //% "MIME types"
                 label: qsTrId("shortqts-field-mime")
-                //: MIME types placeholder
-                //% "text/markdown, text/html, x-scheme-handler/http"
-                placeholderText: qsTrId("shortqts-field-mime-placeholder")
-                text: mimeTypes
-                onTextChanged: mimeTypes = text
+                //: No MIME types selected
+                //% "None"
+                value: mimeTypes === "" ? qsTrId("shortqts-none") : mimeTypes
+                onClicked: pickMimes()
             }
 
             ComboBox {
@@ -430,6 +444,16 @@ Dialog {
         refreshPreview()
     }
 
+    function removeParam(param) {
+        var arr = []
+        for (var i = 0; i < params.length; i++) {
+            if (params[i].id !== param.id)
+                arr.push(params[i])
+        }
+        params = arr
+        refreshPreview()
+    }
+
     Component {
         id: paramDialogComponent
         ParameterDialog { }
@@ -456,6 +480,20 @@ Dialog {
         var d = iconPickerComponent.createObject(dialog)
         d.accepted.connect(function() {
             icon = d.result
+        })
+        d.open()
+    }
+
+    Component {
+        id: mimePickerComponent
+        MimePickerDialog { }
+    }
+
+    function pickMimes() {
+        var d = mimePickerComponent.createObject(dialog)
+        d.initial = mimeTypes
+        d.accepted.connect(function() {
+            mimeTypes = d.result
         })
         d.open()
     }

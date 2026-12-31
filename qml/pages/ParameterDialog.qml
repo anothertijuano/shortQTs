@@ -83,7 +83,7 @@ Dialog {
                 //% "Label in launcher UI"
                 label: qsTrId("shortqts-param-label")
                 //: Parameter label placeholder
-                //% "Page profile"
+                //% "e.g. Output format"
                 placeholderText: qsTrId("shortqts-param-label-placeholder")
                 text: label
                 onTextChanged: label = text
@@ -95,7 +95,7 @@ Dialog {
                 //% "Flag or positional index"
                 label: qsTrId("shortqts-param-flag")
                 //: Parameter flag placeholder
-                //% "-profile"
+                //% "--flag"
                 placeholderText: qsTrId("shortqts-param-flag-placeholder")
                 text: flag
                 onTextChanged: flag = text
@@ -172,7 +172,7 @@ Dialog {
                 //% "Choices (comma-separated)"
                 label: qsTrId("shortqts-param-choices")
                 //: Choices placeholder
-                //% "a4, kobo, kindle"
+                //% "opt1, opt2, opt3"
                 placeholderText: qsTrId("shortqts-param-choices-placeholder")
                 text: choices
                 onTextChanged: choices = text
@@ -184,7 +184,7 @@ Dialog {
                 //% "Default value"
                 label: qsTrId("shortqts-param-default")
                 //: Default value placeholder
-                //% "a4"
+                //% "default"
                 placeholderText: qsTrId("shortqts-param-default-placeholder")
                 text: defaultValue
                 onTextChanged: defaultValue = text
@@ -196,7 +196,7 @@ Dialog {
                 //% "Helper hint"
                 label: qsTrId("shortqts-param-hint")
                 //: Helper hint placeholder
-                //% "Target e-reader page size"
+                //% "Help text shown to the user"
                 placeholderText: qsTrId("shortqts-param-hint-placeholder")
                 text: hint
                 onTextChanged: hint = text
@@ -265,14 +265,20 @@ Dialog {
                 }
             }
 
-            RemorseItem {
+            BackgroundItem {
                 width: parent.width
-                //: Remove parameter action
-                //% "Remove parameter"
-                text: qsTrId("shortqts-param-remove")
-                onTriggered: {
+                contentHeight: Theme.itemSizeSmall
+                onClicked: {
                     removed(param.id)
                     dialog.reject()
+                }
+
+                Label {
+                    anchors.centerIn: parent
+                    //: Remove parameter action
+                    //% "Remove parameter"
+                    text: qsTrId("shortqts-param-remove")
+                    color: Theme.errorColor
                 }
             }
         }
