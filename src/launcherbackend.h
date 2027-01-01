@@ -62,8 +62,6 @@ public:
     Q_INVOKABLE QVariantList scanBin(const QString &dir) const;
     Q_INVOKABLE void parseHelp(const QString &script);
     Q_INVOKABLE QStringList mimeChoices() const;
-    Q_INVOKABLE QStringList colorChoices() const;
-    Q_INVOKABLE QString generateIcon(const QString &glyphPath, const QString &colorHex);
 
     Q_INVOKABLE QString dataDir() const;
     Q_INVOKABLE QString applicationsDir() const;

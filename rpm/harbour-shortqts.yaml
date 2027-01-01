@@ -24,7 +24,6 @@ PkgConfigBR:
   - Qt5Gui
   - Qt5Qml
   - Qt5Quick
-  - Qt5Svg
 
 # lupdate/lrelease for the ID-based translations.
 PkgBR:

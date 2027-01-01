@@ -98,19 +98,13 @@ Page {
             contentHeight: Theme.itemSizeMedium
             property var item: modelData
 
-            Rectangle {
+            Image {
                 id: rowIcon
                 x: Theme.horizontalPageMargin
                 anchors.verticalCenter: parent.verticalCenter
+                source: item.icon.indexOf("/") >= 0 ? "file://" + item.icon : "image://theme/" + item.icon
                 width: Theme.iconSizeMedium
                 height: Theme.iconSizeMedium
-                color: item.icon.indexOf("/icons/glyphs/") >= 0 ? (item.iconColor || "#006973") : "transparent"
-                radius: item.icon.indexOf("/icons/glyphs/") >= 0 ? width / 3 : 0
-
-                Image {
-                    anchors.fill: parent
-                    source: item.icon.indexOf("/") >= 0 ? "file://" + item.icon : "image://theme/" + item.icon
-                }
             }
 
             Column {

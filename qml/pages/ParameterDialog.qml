@@ -9,7 +9,7 @@ Dialog {
 
     property var param
 
-    property string label: ""
+    property string paramLabel: ""
     property string flag: ""
     property string mode: "flag"
     property string control: "text"
@@ -22,7 +22,7 @@ Dialog {
     property var result: ({})
 
     onOpened: {
-        label = param.label || ""
+        paramLabel = param.label || ""
         flag = param.flag || ""
         mode = param.mode || "flag"
         control = param.control || "text"
@@ -41,7 +41,7 @@ Dialog {
         var controls = [ "combobox", "text", "file", "folder", "switch" ]
         result = {
             id: param.id,
-            label: label,
+            label: paramLabel,
             flag: flag,
             mode: (kindCombo.currentIndex >= 0 && kindCombo.currentIndex < modes.length) ? modes[kindCombo.currentIndex] : "flag",
             control: (controlCombo.currentIndex >= 0 && controlCombo.currentIndex < controls.length) ? controls[controlCombo.currentIndex] : "text",
@@ -89,8 +89,8 @@ Dialog {
                 //: Parameter label placeholder
                 //% "e.g. Output format"
                 placeholderText: qsTrId("shortqts-param-label-placeholder")
-                text: label
-                onTextChanged: label = text
+                text: paramLabel
+                onTextChanged: paramLabel = text
             }
 
             TextField {
