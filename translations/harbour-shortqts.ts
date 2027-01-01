@@ -175,6 +175,14 @@
         <source>No output yet</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="shortqts-move-down">
+        <source>Move down</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="shortqts-move-up">
+        <source>Move up</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="shortqts-new-launcher">
         <source>New launcher</source>
         <translation type="unfinished"></translation>
@@ -261,10 +269,6 @@
     </message>
     <message id="shortqts-param-quote-description">
         <source>Wraps spaces and URLs safely</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="shortqts-param-remove">
-        <source>Remove parameter</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="shortqts-param-required">

@@ -180,6 +180,15 @@ Page {
                 }
             }
 
+            // ---- run action ---------------------------------------------
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+                //: Run the launcher
+                //% "Run"
+                text: qsTrId("shortqts-run")
+                onClicked: doRun()
+            }
+
             // ---- live output -------------------------------------------
             //: Live output header
             //% "Live terminal output"

@@ -19,8 +19,7 @@ Dialog {
     property bool required: false
     property bool quote: true
     property bool bindShare: false
-
-    signal removed(string paramId)
+    property var result: ({})
 
     onOpened: {
         label = param.label || ""
@@ -40,16 +39,19 @@ Dialog {
     onAccepted: {
         var modes = [ "flag", "switch", "positional" ]
         var controls = [ "combobox", "text", "file", "folder", "switch" ]
-        param.label = label
-        param.flag = flag
-        param.mode = (kindCombo.currentIndex >= 0 && kindCombo.currentIndex < modes.length) ? modes[kindCombo.currentIndex] : "flag"
-        param.control = (controlCombo.currentIndex >= 0 && controlCombo.currentIndex < controls.length) ? controls[controlCombo.currentIndex] : "text"
-        param.choices = choices
-        param.defaultValue = defaultValue
-        param.hint = hint
-        param.required = required
-        param.quote = quote
-        param.bindShare = bindShare
+        result = {
+            id: param.id,
+            label: label,
+            flag: flag,
+            mode: (kindCombo.currentIndex >= 0 && kindCombo.currentIndex < modes.length) ? modes[kindCombo.currentIndex] : "flag",
+            control: (controlCombo.currentIndex >= 0 && controlCombo.currentIndex < controls.length) ? controls[controlCombo.currentIndex] : "text",
+            choices: choices,
+            defaultValue: defaultValue,
+            hint: hint,
+            required: required,
+            quote: quote,
+            bindShare: bindShare
+        }
     }
 
     //: Accept
@@ -264,23 +266,6 @@ Dialog {
                     if (mode === "positional")
                         return v
                     return (f + " " + v).trim()
-                }
-            }
-
-            BackgroundItem {
-                width: parent.width
-                contentHeight: Theme.itemSizeSmall
-                onClicked: {
-                    removed(param.id)
-                    dialog.reject()
-                }
-
-                Label {
-                    anchors.centerIn: parent
-                    //: Remove parameter action
-                    //% "Remove parameter"
-                    text: qsTrId("shortqts-param-remove")
-                    color: Theme.errorColor
                 }
             }
         }

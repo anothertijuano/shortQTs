@@ -16,10 +16,10 @@ Dialog {
         color = (initialColor !== "") ? initialColor : "#006973"
     }
 
-    //: Accept
-    //% "Accept"
     DialogHeader {
         id: header
+        //: Accept
+        //% "Accept"
         acceptText: qsTrId("shortqts-accept")
         //: Cancel
         //% "Cancel"
@@ -83,7 +83,7 @@ Dialog {
                     anchors.centerIn: parent
                     width: Theme.iconSizeLarge
                     height: Theme.iconSizeLarge
-                    color: color
+                    color: dialog.color
                     radius: Theme.iconSizeLarge / 3
 
                     Image {

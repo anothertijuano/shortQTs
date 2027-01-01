@@ -300,6 +300,18 @@ Dialog {
                             onClicked: editParam(param)
                         }
                         MenuItem {
+                            //: Move parameter up
+                            //% "Move up"
+                            text: qsTrId("shortqts-move-up")
+                            onClicked: moveParam(param, -1)
+                        }
+                        MenuItem {
+                            //: Move parameter down
+                            //% "Move down"
+                            text: qsTrId("shortqts-move-down")
+                            onClicked: moveParam(param, 1)
+                        }
+                        MenuItem {
                             //: Remove parameter
                             //% "Remove"
                             text: qsTrId("shortqts-remove")
@@ -480,12 +492,37 @@ Dialog {
         var d = paramDialogComponent.createObject(dialog)
         d.param = param
         d.accepted.connect(function() {
-            params = params.slice()
+            var arr = []
+            for (var i = 0; i < params.length; i++) {
+                arr.push(params[i].id === param.id ? d.result : params[i])
+            }
+            params = arr
             refreshPreview()
             d.destroy()
         })
         d.rejected.connect(function() { d.destroy() })
         d.open()
+    }
+
+    function moveParam(param, delta) {
+        var idx = -1
+        for (var i = 0; i < params.length; i++) {
+            if (params[i].id === param.id) {
+                idx = i
+                break
+            }
+        }
+        if (idx < 0)
+            return
+        var newIdx = idx + delta
+        if (newIdx < 0 || newIdx >= params.length)
+            return
+        var arr = params.slice()
+        var tmp = arr[idx]
+        arr[idx] = arr[newIdx]
+        arr[newIdx] = tmp
+        params = arr
+        refreshPreview()
     }
 
     Component {
